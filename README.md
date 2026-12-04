@@ -7,6 +7,8 @@
 
 Finds every TextMeshPro text your fonts can't draw, before a player sees the empty boxes.
 
+**Why it matters:** when a font has no glyph for a character, the game shows an empty box or a blank where the character should be. This often hits languages with extra letters, such as the Turkish `ğ`, `ş` or `İ`, and it is easy to miss because TMP does not report it until that text is actually shown. This audit finds those characters ahead of time.
+
 TMP only warns about a missing character when that text is rendered, which is how a Turkish `ğ` or a Japanese menu ships as `□□□`. This package checks the whole project at once, in the editor or in CI: every `TMP_Text` in scenes and prefabs, runtime text files (localization exports, dialogue) against the font that will show them, and Unity Localization string tables if `com.unity.localization` is installed. Characters go through TMP's own fallback chain (font, its fallbacks depth first, TMP Settings global fallbacks, default font); dynamic fonts count a character their source file has. Font assets are never modified.
 
 ![The sample text files drawn by TextMeshPro: the Turkish lines render, the Japanese lines come out as empty boxes, and the audit reports 2 texts with missing glyphs](docs/missing-glyphs.png)
