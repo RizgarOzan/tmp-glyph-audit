@@ -1,0 +1,5 @@
+# Mark Unity's bundled TextMeshPro shaders/resources as vendored so GitHub detects C#
+unity/Assets/TextMesh?Pro/** linguist-vendored
+*.shader linguist-vendored
+*.cginc linguist-vendored
+*.hlsl linguist-vendored
