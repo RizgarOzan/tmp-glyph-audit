@@ -125,6 +125,40 @@ namespace RizgarOzan.TmpGlyphAudit
         public static string Describe(uint cp) =>
             $"U+{cp:X4} '{char.ConvertFromUtf32((int)cp)}'";
 
+        /// <summary>Describe sorted, distinct code points, grouping runs of at least three.</summary>
+        public static string DescribeAll(IEnumerable<uint> codePoints)
+        {
+            var descriptions = new List<string>();
+            uint first = 0, last = 0;
+            bool hasRun = false;
+            foreach (uint next in new SortedSet<uint>(codePoints))
+            {
+                if (hasRun && next - last == 1)
+                {
+                    last = next;
+                    continue;
+                }
+                if (hasRun) AppendDescription(descriptions, first, last);
+                first = last = next;
+                hasRun = true;
+            }
+            if (hasRun) AppendDescription(descriptions, first, last);
+            return string.Join(", ", descriptions);
+        }
+
+        static void AppendDescription(List<string> descriptions, uint first, uint last)
+        {
+            if (last - first >= 2)
+            {
+                descriptions.Add($"U+{first:X4}–U+{last:X4} '{char.ConvertFromUtf32((int)first)}'–'{char.ConvertFromUtf32((int)last)}' ({last - first + 1})");
+            }
+            else
+            {
+                descriptions.Add(Describe(first));
+                if (last != first) descriptions.Add(Describe(last));
+            }
+        }
+
         static bool TryReadTag(string text, int start, out int end, out string name, out bool closing, out string value)
         {
             end = -1; name = null; closing = false; value = null;
