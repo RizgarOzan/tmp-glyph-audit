@@ -158,7 +158,7 @@ namespace RizgarOzan.TmpGlyphAudit
             foreach (var pair in MissingByFont())
             {
                 sb.Append("\n").Append(pair.Key).Append(" is missing ").Append(pair.Value.Count)
-                  .Append(": ").Append(string.Join(", ", pair.Value.Select(TextScan.Describe))).Append('\n');
+                  .Append(": ").Append(TextScan.DescribeAll(pair.Value)).Append('\n');
                 foreach (var f in Findings.Where(f => f.Font == pair.Key)
                                           .OrderBy(f => f.Source).ThenBy(f => f.Location))
                     sb.Append("  ").Append(f.Source).Append(" > ").Append(f.Location).Append(": ")

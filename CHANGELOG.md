@@ -6,6 +6,9 @@ All notable changes to `com.rizgarozan.tmp-glyph-audit`. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Group consecutive missing code points into ranges in text report font summaries (#17).
+
 ## [0.4.0] - 2026-11-05
 
 ### Added
