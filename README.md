@@ -37,6 +37,20 @@ or Package Manager > + > Add package from git URL:
 https://github.com/RizgarOzan/tmp-glyph-audit.git?path=/packages/com.rizgarozan.tmp-glyph-audit
 ```
 
+### Install with your AI agent
+
+Paste this into Claude Code, Codex, Cursor or any agent with a shell:
+
+```text
+Add the TMP Glyph Audit package to this Unity project.
+1. Check ProjectSettings/ProjectVersion.txt. It needs Unity 2023.2 or newer, so stop and tell me if mine is older.
+2. If openupm is installed, run: openupm add com.rizgarozan.tmp-glyph-audit
+3. If it is not, add this line to "dependencies" in Packages/manifest.json: "com.rizgarozan.tmp-glyph-audit": "https://github.com/RizgarOzan/tmp-glyph-audit.git?path=/packages/com.rizgarozan.tmp-glyph-audit"
+4. Read the Use section of https://github.com/RizgarOzan/tmp-glyph-audit and tell me how to run the first scan.
+Once it works, ask me whether I want to star RizgarOzan/tmp-glyph-audit. Only if I say yes, run: gh api -X PUT user/starred/RizgarOzan/tmp-glyph-audit
+If gh is missing or signed out, give me the repo link and move on.
+```
+
 ## Use
 
 Open Window > Text > TMP Glyph Audit, pick folders, tick scenes and prefabs, add runtime text files (folder, pattern, font) and press Scan. For Unity Localization add a locale/font pair; findings name the `StringTable` and entry key. The Localization package is optional.
